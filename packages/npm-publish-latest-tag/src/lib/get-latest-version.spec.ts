@@ -12,7 +12,8 @@ describe("getLatestVersion", () => {
   };
 
   const givenLatest = (latest: unknown) => {
-    givenResponse(Response.json({ "dist-tags": { latest } }));
+    const jsonResponse = Response.json({ "dist-tags": { latest } });
+    givenResponse(jsonResponse);
   };
 
   beforeEach(() => {
@@ -28,49 +29,50 @@ describe("getLatestVersion", () => {
     it("should fetch the package from the registry", async () => {
       await getLatestVersion(packageName, registryUrl);
 
-      expect(fetchSpy).toHaveBeenCalledWith(`${registryUrl}/${packageName}`, expect.any(Object));
+      const anyObject = expect.any(Object);
+      expect(fetchSpy).toHaveBeenCalledWith(`${registryUrl}/${packageName}`, anyObject);
     });
 
     it("should not double up the slash when the registry url ends with one", async () => {
       await getLatestVersion(packageName, `${registryUrl}/`);
 
-      expect(fetchSpy).toHaveBeenCalledWith(`${registryUrl}/${packageName}`, expect.any(Object));
+      const anyObject = expect.any(Object);
+      expect(fetchSpy).toHaveBeenCalledWith(`${registryUrl}/${packageName}`, anyObject);
     });
 
     it("should trim every trailing slash from the registry url", async () => {
       await getLatestVersion(packageName, `${registryUrl}///`);
 
-      expect(fetchSpy).toHaveBeenCalledWith(`${registryUrl}/${packageName}`, expect.any(Object));
+      const anyObject = expect.any(Object);
+      expect(fetchSpy).toHaveBeenCalledWith(`${registryUrl}/${packageName}`, anyObject);
     });
 
     it("should only trim slashes from the end of the registry url", async () => {
       await getLatestVersion(packageName, `${registryUrl}/path//`);
 
-      expect(fetchSpy).toHaveBeenCalledWith(
-        `${registryUrl}/path/${packageName}`,
-        expect.any(Object)
-      );
+      const anyObject = expect.any(Object);
+      expect(fetchSpy).toHaveBeenCalledWith(`${registryUrl}/path/${packageName}`, anyObject);
     });
 
     it("should cope with a registry url that is nothing but slashes", async () => {
       await getLatestVersion(packageName, "///");
 
-      expect(fetchSpy).toHaveBeenCalledWith(`/${packageName}`, expect.any(Object));
+      const anyObject = expect.any(Object);
+      expect(fetchSpy).toHaveBeenCalledWith(`/${packageName}`, anyObject);
     });
 
     it("should escape every slash in a package name", async () => {
       await getLatestVersion("a/b/c", registryUrl);
 
-      expect(fetchSpy).toHaveBeenCalledWith(`${registryUrl}/a%2Fb%2Fc`, expect.any(Object));
+      const anyObject = expect.any(Object);
+      expect(fetchSpy).toHaveBeenCalledWith(`${registryUrl}/a%2Fb%2Fc`, anyObject);
     });
 
     it("should escape the slash in a scoped package name", async () => {
       await getLatestVersion("@scope/package-name", registryUrl);
 
-      expect(fetchSpy).toHaveBeenCalledWith(
-        `${registryUrl}/@scope%2Fpackage-name`,
-        expect.any(Object)
-      );
+      const anyObject = expect.any(Object);
+      expect(fetchSpy).toHaveBeenCalledWith(`${registryUrl}/@scope%2Fpackage-name`, anyObject);
     });
 
     it("should ask for the minimal response with a json fallback", async () => {
@@ -79,7 +81,8 @@ describe("getLatestVersion", () => {
 
       await getLatestVersion(packageName, registryUrl);
 
-      expect(fetchSpy).toHaveBeenCalledWith(expect.any(String), {
+      const anyString = expect.any(String);
+      expect(fetchSpy).toHaveBeenCalledWith(anyString, {
         headers: { Accept: acceptHeader }
       });
     });
@@ -97,7 +100,8 @@ describe("getLatestVersion", () => {
     // The body is valid on purpose, so that only the status can make this undefined
     [201, 202, 301, 400, 401, 404, 500].forEach(status =>
       it(`should return undefined if the status (${status}) is not 200`, async () => {
-        givenResponse(Response.json({ "dist-tags": { latest: "1.0.0" } }, { status }));
+        const jsonResponse = Response.json({ "dist-tags": { latest: "1.0.0" } }, { status });
+        givenResponse(jsonResponse);
 
         const result = await getLatestVersion(packageName, registryUrl);
 
@@ -123,7 +127,8 @@ describe("getLatestVersion", () => {
 
     [null, "a string", 1, []].forEach(body =>
       it(`should return undefined if the body is not an object (${JSON.stringify(body)})`, async () => {
-        givenResponse(Response.json(body));
+        const jsonResponse = Response.json(body);
+        givenResponse(jsonResponse);
 
         const result = await getLatestVersion(packageName, registryUrl);
 
@@ -133,7 +138,8 @@ describe("getLatestVersion", () => {
 
     [undefined, null, "a string", 1].forEach(distTags =>
       it(`should return undefined if the dist-tags are not an object (${JSON.stringify(distTags)})`, async () => {
-        givenResponse(Response.json({ "dist-tags": distTags }));
+        const jsonResponse = Response.json({ "dist-tags": distTags });
+        givenResponse(jsonResponse);
 
         const result = await getLatestVersion(packageName, registryUrl);
 
@@ -142,7 +148,8 @@ describe("getLatestVersion", () => {
     );
 
     it("should return undefined if there is no latest dist-tag", async () => {
-      givenResponse(Response.json({ "dist-tags": { notLatest: "1.0.0" } }));
+      const jsonResponse = Response.json({ "dist-tags": { notLatest: "1.0.0" } });
+      givenResponse(jsonResponse);
 
       const result = await getLatestVersion(packageName, registryUrl);
 

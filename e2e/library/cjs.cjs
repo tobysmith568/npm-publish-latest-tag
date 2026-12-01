@@ -2,10 +2,13 @@ const assert = require("node:assert/strict");
 const { getLatestTag, PackageJsonError } = require("npm-publish-latest-tag");
 
 const run = async () => {
-  assert.equal(await getLatestTag("../higher-patch-version-than-v1/package.json"), "latest-1");
-  assert.equal(await getLatestTag("../does-not-exist/package.json"), "latest");
+  const latestTag = await getLatestTag("../higher-patch-version-than-v1/package.json");
+  assert.equal(latestTag, "latest-1");
+  const latestTag2 = await getLatestTag("../does-not-exist/package.json");
+  assert.equal(latestTag2, "latest");
 
-  await assert.rejects(getLatestTag("../invalid-path/package.json"), PackageJsonError);
+  const latestTag3 = getLatestTag("../invalid-path/package.json");
+  await assert.rejects(latestTag3, PackageJsonError);
 
   console.log(`require works on Node ${process.versions.node}`);
 };
