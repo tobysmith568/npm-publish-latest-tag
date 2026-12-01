@@ -19,7 +19,7 @@
   },
   "devDependencies": {
     "@license-cop/permissive": "^2.2.1",
-    "@tobysmith568/eslint-config": "^3.2.0",
+    "@tobysmith568/eslint-config": "^4.0.0",
     "@tobysmith568/prettier-config": "^2.2.1",
     "@types/bun": "^1.4.4",
     "@types/node": "^22.20.5",

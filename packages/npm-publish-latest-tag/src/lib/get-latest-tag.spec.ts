@@ -14,15 +14,19 @@ describe("getLatestTag", () => {
   let fetchSpy: ReturnType<typeof spyOn<typeof globalThis, "fetch">>;
 
   const givenLocalVersion = async (version: string) => {
-    await writeFile(packageJsonPath, JSON.stringify({ name: packageName, version }));
+    const serialized = JSON.stringify({ name: packageName, version });
+    await writeFile(packageJsonPath, serialized);
   };
 
   const givenRemoteVersion = (version: string | undefined) => {
-    fetchSpy.mockResolvedValue(Response.json({ "dist-tags": { latest: version } }));
+    const jsonResponse = Response.json({ "dist-tags": { latest: version } });
+    fetchSpy.mockResolvedValue(jsonResponse);
   };
 
   beforeEach(async () => {
-    directory = await mkdtemp(join(tmpdir(), "npm-publish-latest-tag-"));
+    const tempDirectory = tmpdir();
+    const npmPublishLatestTagPath = join(tempDirectory, "npm-publish-latest-tag-");
+    directory = await mkdtemp(npmPublishLatestTagPath);
     packageJsonPath = join(directory, "package.json");
     fetchSpy = spyOn(globalThis, "fetch");
   });
@@ -41,16 +45,15 @@ describe("getLatestTag", () => {
     it("should default to the public npm registry when none is given", async () => {
       await getLatestTag(packageJsonPath);
 
-      expect(fetchSpy).toHaveBeenCalledWith(
-        `https://registry.npmjs.org/${packageName}`,
-        expect.any(Object)
-      );
+      const anyObject = expect.any(Object);
+      expect(fetchSpy).toHaveBeenCalledWith(`https://registry.npmjs.org/${packageName}`, anyObject);
     });
 
     it("should use the given registry url instead of the default", async () => {
       await getLatestTag(packageJsonPath, registryUrl);
 
-      expect(fetchSpy).toHaveBeenCalledWith(`${registryUrl}/${packageName}`, expect.any(Object));
+      const anyObject = expect.any(Object);
+      expect(fetchSpy).toHaveBeenCalledWith(`${registryUrl}/${packageName}`, anyObject);
     });
   });
 

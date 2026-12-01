@@ -10,7 +10,8 @@ describe("getPackageJson", () => {
   let path: string;
 
   const givenPackageJson = async (contents: unknown) => {
-    await writeFile(path, JSON.stringify(contents));
+    const serialized = JSON.stringify(contents);
+    await writeFile(path, serialized);
   };
 
   const getError = async () => {
@@ -24,7 +25,9 @@ describe("getPackageJson", () => {
   };
 
   beforeEach(async () => {
-    directory = await mkdtemp(join(tmpdir(), "npm-publish-latest-tag-"));
+    const tempDirectory = tmpdir();
+    const npmPublishLatestTagPath = join(tempDirectory, "npm-publish-latest-tag-");
+    directory = await mkdtemp(npmPublishLatestTagPath);
     path = join(directory, "package.json");
   });
 

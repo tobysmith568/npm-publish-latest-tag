@@ -24,7 +24,8 @@ const run = async () => {
 
     setOutput("latest-tag", latestTag);
   } catch (error) {
-    setFailed(describeFailure(error));
+    const describeFailureResult = describeFailure(error);
+    setFailed(describeFailureResult);
   }
 };
 

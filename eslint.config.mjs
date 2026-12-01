@@ -11,5 +11,6 @@ export default defineConfig([
   recommended,
   node,
   { files: ["**/*.spec.ts"], extends: [test] },
+  { files: ["**/*.cjs"], rules: { "@typescript-eslint/no-require-imports": "off" } },
   prettier
 ]);
