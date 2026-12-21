@@ -28,6 +28,6 @@
     "prettier": "^3.9.10",
     "tsdown": "^0.23.5",
     "turbo": "^2.11.10",
-    "typescript": "~6.0.3"
+    "typescript": "~7.1.0"
   }
 }
